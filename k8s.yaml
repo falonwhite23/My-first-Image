@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: falon-site
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: falon-site
+  template:
+    metadata:
+      labels:
+        app: falon-site
+    spec:
+      containers:
+        - name: web
+          image: falon-site:v1
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: falon-site
+spec:
+  selector:
+    app: falon-site
+  ports:
+    - port: 80
+      targetPort: 80
